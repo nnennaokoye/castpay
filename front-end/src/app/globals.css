@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* CastPay Dark Theme */
+:root {
+  --brand-dark: #0b1220;
+  --brand-dark2: #0e1526;
+  --brand-card: #121a2b;
+  --brand-border: #1e293b;
+  --brand-text: #e5e7eb;
+  --accent-yellow: #f5d20a;
+  --accent-yellow2: #facc15;
+}
+
+html { 
+  color-scheme: dark; 
+}
+
+body {
+  background: linear-gradient(to bottom, var(--brand-dark), var(--brand-dark2));
+  color: var(--brand-text);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui;
+  min-height: 100vh;
+}
+
+/* Component Styles */
+.glass-card {
+  background: rgba(18, 26, 43, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--brand-border);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  border-radius: 14px;
+  transition: all 0.2s ease;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent-yellow);
+  color: #000;
+}
+
+.btn-primary:hover {
+  background: var(--accent-yellow2);
+}
+
+.btn-secondary {
+  background: var(--brand-card);
+  color: var(--brand-text);
+  border: 1px solid var(--brand-border);
+}
+
+.btn-secondary:hover {
+  background: var(--brand-dark);
+}
+
+.input {
+  width: 100%;
+  background: var(--brand-dark2);
+  color: var(--brand-text);
+  border: 1px solid var(--brand-border);
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--accent-yellow);
+  box-shadow: 0 0 0 2px rgba(245, 210, 10, 0.2);
+}
+
+.input::placeholder {
+  color: #94a3b8;
+}

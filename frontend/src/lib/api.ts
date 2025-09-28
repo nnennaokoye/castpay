@@ -13,6 +13,7 @@ export type TransferRequest = {
   to: `0x${string}`;
   amount: string; // decimal USDC amount as string
   nonce: number;
+  signature: string;
 };
 
 export type TransferResponse = {
@@ -165,14 +166,15 @@ export const api = {
     });
     return handle<StatusResponse>(res);
   },
-  listTransactions: async (address: `0x${string}`, limit = 20) => {
-    const params = new URLSearchParams({ address, limit: String(limit) });
+  listTransactions: async (address: `0x${string}`, limit = 20, offset = 0) => {
+    const params = new URLSearchParams({ address, limit: String(limit), offset: String(offset) });
     const res = await fetch(`${baseUrl()}/api/payments/transactions?${params.toString()}`, {
       headers: {
         'ngrok-skip-browser-warning': 'true',
       },
     });
-    return handle<BackendTransaction[]>(res);
+    const data = await handle<{ transactions: BackendTransaction[]; pagination: { total: number; limit: number; offset: number; hasMore: boolean } }>(res);
+    return data.transactions;
   },
   getBalance: async (address: `0x${string}`) => {
     const res = await fetch(`${baseUrl()}/api/payments/balance/${address}`, {
@@ -189,5 +191,13 @@ export const api = {
       },
     });
     return handle<any>(res);
+  },
+  paymasterStatus: async () => {
+    const res = await fetch(`${baseUrl()}/api/paymaster/status`, {
+      headers: {
+        'ngrok-skip-browser-warning': 'true',
+      },
+    });
+    return handle<{ address: string; contractBalance?: string; isPaused?: boolean; sponsorshipEnabled?: boolean }>(res);
   },
 };

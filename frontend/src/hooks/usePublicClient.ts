@@ -4,14 +4,33 @@
 // Use this hook to interact with the blockchain outside of Wagmi's hooks.
 
 import { createPublicClient, http } from 'viem';
-import { arbitrum, localhost } from '../viemChains';
+import { arbitrum, arbitrumSepolia, localhost } from '../viemChains';
 
-// Detect environment: use Nitro localhost for development, Arbitrum mainnet for production
-const isDev = import.meta.env.MODE === 'development' || import.meta.env.VITE_USE_LOCALHOST === 'true';
-const chain = isDev ? localhost : arbitrum;
+// Detect environment: choose chain strictly by flags
+const useLocalhost = import.meta.env.VITE_USE_LOCALHOST === 'true';
+const useSepolia = import.meta.env.VITE_USE_SEPOLIA === 'true';
+
+let chain;
+if (useLocalhost) {
+  chain = localhost;
+} else if (useSepolia) {
+  chain = arbitrumSepolia;
+} else {
+  chain = arbitrum;
+}
+
+console.log('[PublicClient] Network selection:', {
+  MODE: import.meta.env.MODE,
+  VITE_USE_LOCALHOST: import.meta.env.VITE_USE_LOCALHOST,
+  VITE_USE_SEPOLIA: import.meta.env.VITE_USE_SEPOLIA,
+  selectedChain: chain.name,
+  chainId: chain.id
+});
 
 // Export a viem public client instance for the selected chain
 export const publicClient = createPublicClient({
   chain,
   transport: http(),
 });
+
+export const selectedChain = chain;
